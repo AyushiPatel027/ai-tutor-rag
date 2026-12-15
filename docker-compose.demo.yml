@@ -1,0 +1,58 @@
+# Self-contained demo: database + API + test UI. Started by Start-Demo.bat; needs Docker Desktop.
+# Demo-only settings: sample records, no answer cache, local-only ports. Never deploy this file.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ai_tutor
+      POSTGRES_PASSWORD: ai_tutor
+      POSTGRES_DB: ai_tutor
+    volumes:
+      - demo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_tutor"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    image: ai-tutor-demo
+    command: sh -c "alembic upgrade head && PYTHONPATH=/app python scripts/demo_seed.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    env_file: .env.demo
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ai_tutor:ai_tutor@db:5432/ai_tutor
+      JWT_ACCESS_SECRET: demo-only-access-secret-not-for-real-use
+      LLM_PROVIDER: openai
+      EMBEDDINGS_PROVIDER: sentence_transformers
+      EMBEDDING_DIM: "384"
+      RECORDS_BACKEND: fake
+      DISABLE_ANSWER_CACHE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 90
+
+  ui:
+    image: ai-tutor-demo
+    command: streamlit run demo/portal_demo.py --server.port 8501 --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    environment:
+      API_BASE: http://app:8000
+      DEMO_MODE: "1"
+      DEMO_JWT_SECRET: demo-only-access-secret-not-for-real-use
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+
+volumes:
+  demo_pgdata:

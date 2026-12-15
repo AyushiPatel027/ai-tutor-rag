@@ -1,0 +1,21 @@
+Photosynthesis (original sample text written for this demo, free to reuse)
+
+What is photosynthesis?
+Photosynthesis is the process by which green plants make their own food. Plants take in carbon dioxide from the air through tiny pores called stomata, absorb water from the soil through their roots, and use energy from sunlight to turn these into glucose and oxygen.
+
+The equation
+6CO2 + 6H2O + light energy -> C6H12O6 + 6O2
+Six molecules of carbon dioxide and six molecules of water produce one molecule of glucose and six molecules of oxygen.
+
+Where does it happen?
+Photosynthesis takes place in the chloroplasts, which are found mostly in the cells of leaves. Chloroplasts contain chlorophyll, the green pigment that absorbs light, mainly red and blue wavelengths. Green light is reflected, which is why leaves look green.
+
+Two stages
+1. Light-dependent reactions occur in the thylakoid membranes. Light splits water molecules, releasing oxygen and producing the energy carriers ATP and NADPH.
+2. The Calvin cycle occurs in the stroma. It uses ATP and NADPH to fix carbon dioxide into glucose.
+
+Factors that affect the rate
+Light intensity, carbon dioxide concentration and temperature all change how fast photosynthesis runs. Very high temperatures damage the enzymes involved and slow the process.
+
+Why it matters
+Photosynthesis produces the oxygen we breathe and forms the base of almost every food chain. Glucose that is not used right away is stored as starch.

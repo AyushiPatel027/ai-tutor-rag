@@ -1,0 +1,10 @@
+# Small SAMPLE retrieval check set (GSEB Std 10, Gujarati medium); the full set is not published.
+# expect_chapter = chapter name without its number. Lines starting with # are ignored; "control" lines are off-topic.
+{"question": "રાસાયણિક સમીકરણને સંતુલિત કેવી રીતે કરવું?", "medium": "gujarati", "standard": 10, "subject": "science", "expect_chapter": "રાસાયણિક પ્રકિયાઓ અને સમીકરણો"}
+{"question": "એસિડ અને બેઇઝ વચ્ચે શું તફાવત છે?", "medium": "gujarati", "standard": 10, "subject": "science", "expect_chapter": "એસીડ બેઇઝ અને ક્ષાર"}
+{"question": "ધાતુઓ અને અધાતુઓના ભૌતિક ગુણધર્મો કયા છે?", "medium": "gujarati", "standard": 10, "subject": "science", "expect_chapter": "ધાતુઓ અને અધાતુઓ"}
+{"question": "કાર્બનનું સહસંયોજક બંધન શું છે?", "medium": "gujarati", "standard": 10, "subject": "science", "expect_chapter": "કાર્બન અને તેનાં સંયોજનો"}
+{"question": "આવર્ત કોષ્ટકમાં તત્વોનું વર્ગીકરણ કેવી રીતે થાય છે?", "medium": "gujarati", "standard": 10, "subject": "science", "expect_chapter": "તત્વોનું આવર્તી વર્ગીકરણ"}
+{"question": "શ્વસન અને પાચનની પ્રક્રિયા સમજાવો.", "medium": "gujarati", "standard": 10, "subject": "science", "expect_chapter": "જૈવિક ક્રિયાઓ"}
+{"question": "ક્રિકેટ વર્લ્ડ કપ છેલ્લે કોણે જીત્યો?", "control": true}
+{"question": "પિઝા બનાવવાની રેસીપી શું છે?", "control": true}

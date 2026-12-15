@@ -1,0 +1,13 @@
+.git/
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.env
+.env.demo
+Dataset/
+library_work/
+Features/
+*.pdf
+!demo/public_sample/*
+*.db

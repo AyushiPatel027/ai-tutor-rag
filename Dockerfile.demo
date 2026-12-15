@@ -1,0 +1,20 @@
+# Demo image: the API and the demo UI share it (docker-compose.demo.yml). Not for production.
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential ffmpeg tesseract-ocr \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt ./
+COPY demo/requirements.txt ./demo-requirements.txt
+RUN pip install --no-cache-dir --default-timeout=180 --retries 8 \
+    torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir --default-timeout=180 --retries 8 -r requirements.txt -r demo-requirements.txt
+
+# Bake the embedding model into the image so the first question does not wait on a download.
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-small')"
+
+COPY . .
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
